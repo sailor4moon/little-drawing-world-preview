@@ -6,10 +6,33 @@
     <meta name="description" content="拍一幅画、留一句话，把画作和原声放进想象世界。" />
     <title>画里有你 · 会长大的有声画册</title>
     <link rel="icon" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-pWq15ubO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CWaSY2DE.css">
+    <script type="module" crossorigin src="./assets/index-BEKmISVC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-pBDuUQa8.css">
   </head>
   <body>
     <div id="root"></div>
+  <aside id="opening-help" hidden style="max-width:26em;margin:15vh auto;padding:24px;font:1rem/1.65 system-ui;color:#40314e;background:#fffaf0;border-radius:18px">
+    <strong>画里有你</strong>
+    <p>页面加载有点慢。可以继续等，也可以换个入口打开。</p>
+    <a id="opening-alternate" rel="noreferrer" href="https://little-drawing-world.moon-yzhai.chatgpt.site/">试试备用入口</a>
+  </aside>
+  <style>#root:not(:empty) ~ #opening-help { display:none }</style>
+  <script>
+    setTimeout(function () {
+      if (document.getElementById('root').firstChild) return;
+      var room = new URLSearchParams(location.hash.slice(1)).get('room');
+      var alternate = document.getElementById('opening-alternate');
+      if (room && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(room)) alternate.hash = 'room=' + room;
+      document.getElementById('opening-help').hidden = false;
+    }, 8000);
+  </script>
+  <noscript><p>打开浏览器的 JavaScript 功能后，即可看动画和听原声。</p></noscript>
+  <script id="guest-offline-registration">
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+      }, { once: true });
+    }
+  </script>
   </body>
 </html>
